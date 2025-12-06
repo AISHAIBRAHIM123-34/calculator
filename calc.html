@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Calculator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        .display {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .display-operation {
+            font-size: 14px;
+            color: #6c757d;
+            min-height: 20px;
+        }
+        .display-result {
+            font-size: 32px;
+            font-weight: bold;
+            color: #212529;
+            word-wrap: break-word;
+        }
+        .btn-calculator {
+            font-size: 20px;
+            padding: 20px;
+            margin: 5px 0;
+            border-radius: 10px;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-number {
+            background: #e9ecef;
+            color: #212529;
+        }
+        .btn-number:hover {
+            background: #dee2e6;
+            transform: translateY(-2px);
+        }
+        .btn-operator {
+            background: #667eea;
+            color: white;
+        }
+        .btn-operator:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        .btn-equals {
+            background: #28a745;
+            color: white;
+        }
+        .btn-equals:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-clear:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h2>Calculator</h2>
+        <div class="display">
+            <div class="display-operation" id="operation"></div>
+            <div class="display-result" id="result">0</div>
+        </div>
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calculator btn-clear w-100" onclick="clearCalculator()">C</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-operator w-100" onclick="inputOperator('/')">/</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-operator w-100" onclick="inputOperator('*')">×</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-operator w-100" onclick="deleteLastChar()">←</button>
+            </div>
+        </div>
+        <div class="row g-2">
+    <div class="col-3">
+        <button class="btn btn-calculator btn-operator w-100" onclick="calculateSquareRoot()">√</button>
+    </div>
+
+    <div class="col-3">
+        <button class="btn btn-calculator btn-operator w-100" onclick="calculateSquare()">x²</button>
+    </div>
+
+    <div class="col-6"></div>
+</div>
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('7')">7</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('8')">8</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('9')">9</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-operator w-100" onclick="inputOperator('-')">−</button>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('4')">4</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('5')">5</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('6')">6</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-operator w-100" onclick="inputOperator('+')">+</button>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('1')">1</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('2')">2</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('3')">3</button>
+            </div>
+            <div class="col-3" rowspan="2">
+                <button class="btn btn-calculator btn-equals w-100 h-100" onclick="calculate()">=</button>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col-6">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('0')">0</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calculator btn-number w-100" onclick="inputNumber('.')">.</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentInput = '0';
+        let operation = '';
+        let previousValue = null;
+        let operatorClicked = false;
+
+        function updateDisplay() {
+            $('#result').text(currentInput);
+            $('#operation').text(operation);
+        }
+
+        function inputNumber(num) {
+            if (operatorClicked) {
+                currentInput = num;
+                operatorClicked = false;
+            } else {
+                if (currentInput === '0' && num !== '.') {
+                    currentInput = num;
+                } else {
+                    if (num === '.' && currentInput.includes('.')) {
+                        return;
+                    }
+                    currentInput += num;
+                }
+            }
+            updateDisplay();
+        }
+
+        function inputOperator(op) {
+            if (previousValue !== null && !operatorClicked) {
+                calculate();
+            }
+            previousValue = parseFloat(currentInput);
+            operation = previousValue + ' ' + op;
+            operatorClicked = true;
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (previousValue === null) return;
+            
+            const current = parseFloat(currentInput);
+            let result;
+            const operator = operation.slice(-1);
+
+            switch(operator) {
+                case '+':
+                    result = previousValue + current;
+                    break;
+                case '-':
+                    result = previousValue - current;
+                    break;
+                case '*':
+                    result = previousValue * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        alert('Cannot divide by zero!');
+                        clearCalculator();
+                        return;
+                    }
+                    result = previousValue / current;
+                    break;
+                default:
+                    return;
+            }
+
+            currentInput = result.toString();
+            operation = '';
+            previousValue = null;
+            operatorClicked = true;
+            updateDisplay();
+        }
+
+        function clearCalculator() {
+            currentInput = '0';
+            operation = '';
+            previousValue = null;
+            operatorClicked = false;
+            updateDisplay();
+        }
+        function calculateSquareRoot() {
+    const num = parseFloat(currentInput);
+    const result = Math.sqrt(num);
+
+    operation = "√(" + num + ")";
+    currentInput = result.toString();
+    previousValue = null;
+    operatorClicked = true;
+
+    updateDisplay();
+}
+
+        function calculateSquare() {
+    const num = parseFloat(currentInput);
+    const result = num * num;
+
+    operation = num + "²";
+    currentInput = result.toString();
+    previousValue = null;
+    operatorClicked = true;
+
+    updateDisplay();
+}
+
+        function deleteLastChar() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
